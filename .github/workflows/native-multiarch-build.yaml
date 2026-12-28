@@ -91,7 +91,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GHTOKEN }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       # Every run reads the cache; only runs that can push also write it.
       - name: Set cache options
@@ -211,7 +211,7 @@ jobs:
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
-          password: ${{ secrets.GHTOKEN }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Choose tags
         id: tags
@@ -273,7 +273,7 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v3
         with:
-          token: ${{ secrets.GHTOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ steps.release.outputs.tag }}
           name: Release ${{ steps.release.outputs.tag }}
           target_commitish: ${{ github.sha }}
